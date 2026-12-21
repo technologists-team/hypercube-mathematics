@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Diagnostics;
-using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Numerics;
 using System.Runtime.CompilerServices;
@@ -566,6 +565,13 @@ public readonly struct Vector2 :
         return new Vector2(result);
     }
     
+    /// <summary>
+    /// Returns the component-wise maximum of two vectors without allocating an array.
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Vector2 Max(Vector2 a, Vector2 b) =>
+        new(Vector64.Max(a.AsVector64(), b.AsVector64()));
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Vector2 Max(params Vector2[] values)
     {

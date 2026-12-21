@@ -1,5 +1,8 @@
-﻿namespace Hypercube.Mathematics.Extensions;
+﻿using JetBrains.Annotations;
 
+namespace Hypercube.Mathematics.Extensions;
+
+[PublicAPI]
 public static class ArrayExtensions
 {
     public static T[] With<T>(this T[] context, int index, T value)

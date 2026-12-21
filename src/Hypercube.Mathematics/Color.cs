@@ -8,10 +8,11 @@ using JetBrains.Annotations;
 namespace Hypercube.Mathematics;
 
 [PublicAPI, Serializable, StructLayout(LayoutKind.Sequential)]
-public readonly struct Color
+public readonly struct Color : IEquatable<Color>
 {
     #region Colors
     
+    // ReSharper disable StringLiteralTypo
     public static readonly Color White        = new("ffffff");
     public static readonly Color Black        = new("000000");
     public static readonly Color Red          = new("ff0000");
@@ -54,17 +55,21 @@ public readonly struct Color
     public static readonly Color Wheat        = new("f5deb3");
     public static readonly Color Chocolate    = new("d2691e");
     public static readonly Color SaddleBrown  = new("8b4513");
-        
+    // ReSharper restore StringLiteralTypo
+    
     #endregion
     
     public float NormalizedR => R.ByteToNormalizedFloat();
     public float NormalizedG => G.ByteToNormalizedFloat();
     public float NormalizedB => B.ByteToNormalizedFloat();
     public float NormalizedA => A.ByteToNormalizedFloat();
-    public int Int => (R << 24) | (G << 12) | (B << 8) | A;
+
+    public int Int => (R << 24) | (G << 16) | (B << 8) | A;
     public uint Uint => (uint) Int;
+
     public Vector3 Vec3 => new(NormalizedR, NormalizedG, NormalizedB);
     public Vector4 Vec4 => new(NormalizedR, NormalizedG, NormalizedB, NormalizedA);
+    
     public Color Abgr => new(A, B, G, R);
     public Color Bgr => new(B, G, R);
     
@@ -146,56 +151,52 @@ public readonly struct Color
             : byte.MaxValue;
     }
 
-    public Color WithA(float a)
-    {
-        return new Color(R, G, B, a.NormalizedFloatToByte());
-    }
+    public Color WithA(float a) => new(R, G, B, a.NormalizedFloatToByte());
+
+    public override bool Equals(object? obj) => obj is Color color && Equals(color);
+
+    public bool Equals(Color other) => R == other.R && G == other.G && B == other.B && A == other.A;
+
+    public override int GetHashCode() => HashCode.Combine(R, G, B, A);
 
     /// <summary>
     /// Returns the color as a hexadecimal string in the format #RRGGBBAA.
     /// </summary>
-    public override string ToString()
-    {
-        return $"#{R:X2}{G:X2}{B:X2}{A:X2}";
-    }
+    public override string ToString() => $"#{R:X2}{G:X2}{B:X2}{A:X2}";
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool operator ==(Color right, Color left) =>
+        right.Equals(left);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool operator !=(Color right, Color left) =>
+        !(right == left);
     
     #region Implicit
-    
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator (byte, byte, byte)(Color color)
-    {
-        return (color.R, color.G, color.B);
-    }
-    
+    public static implicit operator (byte, byte, byte)(Color color) =>
+        (color.R, color.G, color.B);
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator (byte, byte, byte, byte)(Color color)
-    {
-        return (color.R, color.G, color.B, color.A);
-    }
-    
+    public static implicit operator (byte, byte, byte, byte)(Color color) =>
+        (color.R, color.G, color.B, color.A);
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator (float, float, float)(Color color)
-    {
-        return (color.NormalizedR, color.NormalizedG, color.NormalizedB);
-    }
-    
+    public static implicit operator (float, float, float)(Color color) =>
+        (color.NormalizedR, color.NormalizedG, color.NormalizedB);
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator (float, float, float, float)(Color color)
-    {
-        return (color.NormalizedR, color.NormalizedG, color.NormalizedB, color.NormalizedA);
-    }
-    
+    public static implicit operator (float, float, float, float)(Color color) =>
+        (color.NormalizedR, color.NormalizedG, color.NormalizedB, color.NormalizedA);
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator Vector3(Color color)
-    {
-        return color.Vec3;
-    }
-    
+    public static implicit operator Vector3(Color color) =>
+        color.Vec3;
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static implicit operator Vector4(Color color)
-    {
-        return color.Vec4;
-    }
-    
+    public static implicit operator Vector4(Color color) =>
+        color.Vec4;
+
     #endregion
 }

@@ -13,7 +13,9 @@ public static class NormalizedFloatExtension
     public static float ByteToNormalizedFloat(this int value) => (float) value / byte.MaxValue;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static byte NormalizedFloatToByte(this float value) => value is >= 0 and <= 1
-        ? (byte)(value * byte.MaxValue)
-        : throw new ArgumentOutOfRangeException(nameof(value));
+    public static byte NormalizedFloatToByte(this float value)
+    {
+        NumericGuard.ThrowIfOutsideUnitInterval(value);
+        return (byte) (value * byte.MaxValue);
+    }
 }

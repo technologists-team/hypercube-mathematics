@@ -120,18 +120,14 @@ public static class HyperMath
     /// <summary>
     /// Determines whether two floating-point values are approximately equal, within a specified tolerance.
     /// </summary>
-    public static bool AboutEquals(float l, float r, float tolerance = FloatTolerance)
-    {
-        return float.Abs(l - r) <= float.Max(float.Abs(l), float.Abs(r)) * tolerance;
-    }
+    public static bool AboutEquals(float l, float r, float tolerance = FloatTolerance) =>
+        float.Abs(l - r) <= float.Max(float.Abs(l), float.Abs(r)) * tolerance;
 
     /// <summary>
     /// Determines whether two double-precision values are approximately equal, within a specified tolerance.
     /// </summary>
-    public static bool AboutEquals(double l, double r, double tolerance = DoubleTolerance)
-    {
-        return double.Abs(l - r) <= double.Max(double.Abs(l), double.Abs(r)) * tolerance;
-    }
+    public static bool AboutEquals(double l, double r, double tolerance = DoubleTolerance) =>
+        double.Abs(l - r) <= double.Max(double.Abs(l), double.Abs(r)) * tolerance;
 
     /// <summary>
     /// Moves a byte value toward a target value by a given distance without overshooting.
@@ -139,10 +135,9 @@ public static class HyperMath
     public static byte MoveTowards(byte current, byte target, byte distance)
     {
         return current < target ?
-            (byte) Math.Min(current + distance, target) :
-            (byte) Math.Max(current - distance, target);
+            (byte) int.Min(current + distance, target) :
+            (byte) int.Max(current - distance, target);
     }
-    
     
     /// <summary>
     /// Moves a signed byte value toward a target value by a given distance without overshooting.
@@ -150,8 +145,8 @@ public static class HyperMath
     public static sbyte MoveTowards(sbyte current,sbyte target, sbyte distance)
     {
         return current < target ?
-            (sbyte) Math.Min(current + distance, target) :
-            (sbyte) Math.Max(current - distance, target);
+            (sbyte) int.Min(current + distance, target) :
+            (sbyte) int.Max(current - distance, target);
     }
 
     /// <summary>
@@ -160,8 +155,8 @@ public static class HyperMath
     public static short MoveTowards(short current, short target, short distance)
     {
         return current < target ?
-            (short) Math.Min(current + distance, target) :
-            (short) Math.Max(current - distance, target);
+            (short) int.Min(current + distance, target) :
+            (short) int.Max(current - distance, target);
     }
     
     /// <summary>
@@ -170,8 +165,8 @@ public static class HyperMath
     public static ushort MoveTowards(ushort current, ushort target, ushort distance)
     {
         return current < target ?
-            (ushort) Math.Min(current + distance, target) :
-            (ushort) Math.Max(current - distance, target);
+            (ushort) int.Min(current + distance, target) :
+            (ushort) int.Max(current - distance, target);
     }
     
     /// <summary>
@@ -179,8 +174,7 @@ public static class HyperMath
     /// </summary>
     public static int MoveTowards(int current, int target, int distance)
     {
-        if (distance < 0)
-            throw new ArgumentOutOfRangeException(nameof(distance), "Distance must be non-negative.");
+        ArgumentOutOfRangeException.ThrowIfNegative(distance);
         
         return current < target ?
             int.Min(current + distance, target) :

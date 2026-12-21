@@ -116,80 +116,44 @@ public readonly struct Quaternion : IEquatable<Quaternion>
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Quaternion WithX(float value)
-    {
-        return new Quaternion(Vector.WithX(value));
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Quaternion WithY(float value)
-    {
-        return new Quaternion(Vector.WithY(value));
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Quaternion WithZ(float value)
-    {
-        return new Quaternion(Vector.WithZ(value));
-    }    
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Quaternion WithW(float value)
-    {
-        return new Quaternion(Vector.WithW(value));
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Vector3 ToEuler()
-    {
-        return ToEuler(this);
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public Vector3 ToEulerDeg()
-    {
-        return ToEuler(this) * HyperMath.RadiansToDegreesF;
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool Equals(Quaternion other)
-    {
-        return Vector == other.Vector;
-    }
+    public Quaternion WithX(float value) => new(Vector.WithX(value));
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override bool Equals(object? obj)
-    {
-        return obj is Quaternion other && Equals(other);
-    }
+    public Quaternion WithY(float value) => new(Vector.WithY(value));
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override int GetHashCode()
-    {
-        return Vector.GetHashCode();
-    }
+    public Quaternion WithZ(float value) => new(Vector.WithZ(value));
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override string ToString()
-    {
-        return Vector.ToString();
-    }
-    
+    public Quaternion WithW(float value) => new(Vector.WithW(value));
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(Quaternion a, Quaternion b)
-    {
-        return a.Equals(b);
-    }
-    
+    public Vector3 ToEuler() => ToEuler(this);
+
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(Quaternion a, Quaternion b)
-    {
-        return !a.Equals(b);
-    }
+    public Vector3 ToEulerDeg() => ToEuler(this) * HyperMath.RadiansToDegreesF;
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public bool Equals(Quaternion other) => Vector == other.Vector;
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public override bool Equals(object? obj) => obj is Quaternion other && Equals(other);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public override int GetHashCode() => Vector.GetHashCode();
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public override string ToString() => Vector.ToString();
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Quaternion FromEuler(Vector3 vector) => FromEuler(vector.X, vector.Y, vector.Z);
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Quaternion FromEulerX(float x) => FromEuler(x, 0, 0);
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static Quaternion FromEulerY(float y) => FromEuler(0, y, 0);
+    
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Quaternion FromEulerZ(float z) => FromEuler(0, 0, z);
 
@@ -254,6 +218,12 @@ public readonly struct Quaternion : IEquatable<Quaternion>
             float.Atan2(2 * (quaternion.W * quaternion.Z - quaternion.X * quaternion.Y), sqw + sqx - sqy - sqz)
         );
     }
+    
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool operator ==(Quaternion right, Quaternion left) => right.Equals(left);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool operator !=(Quaternion right, Quaternion left) => !(right == left);
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static Quaternion operator +(Quaternion a, Quaternion b) => new(a.Vector + b.Vector);

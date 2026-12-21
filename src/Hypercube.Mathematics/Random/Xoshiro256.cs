@@ -47,9 +47,7 @@ public struct Xoshiro256
 
         // Additional mixing to eliminate correlations
         for (var i = 0; i < 8; i++)
-        {
             NextULong();
-        }
     }
     
     /// <summary>
@@ -97,15 +95,9 @@ public struct Xoshiro256
     /// <summary>
     /// Generation of int in the range [0, max].
     /// </summary>
-    public int NextInt(int max)
-    {
-        return NextInt(0, max);
-    }
-    
-    public int NextInt()
-    {
-        return (int) NextULong();
-    }
+    public int NextInt(int max) => NextInt(0, max);
+
+    public int NextInt() => (int) NextULong();
 
     /// <summary>
     /// Main generation function (xoshiro256** algorithm).
@@ -128,10 +120,7 @@ public struct Xoshiro256
     /// <summary>
     /// Auxiliary function - cyclic shift to the left.
     /// </summary>
-    private static ulong Rotl(ulong x, int k)
-    {
-        return (x << k) | (x >> (64 - k));
-    }
+    private static ulong Rotl(ulong x, int k) => (x << k) | (x >> (64 - k));
 
     /// <summary>
     /// SplitMix64 for state initialization.

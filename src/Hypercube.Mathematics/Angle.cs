@@ -51,28 +51,16 @@ public readonly struct Angle : IEquatable<Angle>, IEquatable<double>, IComparabl
     }
     
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool Equals(Angle other)
-    {
-        return Theta.AboutEquals(other.Theta);
-    }
+    public bool Equals(Angle other) =>Theta.AboutEquals(other.Theta);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool Equals(double other)
-    {
-        return Theta.AboutEquals(other);
-    }
+    public bool Equals(double other) => Theta.AboutEquals(other);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public int CompareTo(Angle other)
-    {
-        return Theta.CompareTo(other.Theta);
-    }
+    public int CompareTo(Angle other) => Theta.CompareTo(other.Theta);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public int CompareTo(double other)
-    {
-        return Theta.CompareTo(other);
-    }
+    public int CompareTo(double other) => Theta.CompareTo(other);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public override bool Equals(object? obj)
@@ -82,34 +70,19 @@ public readonly struct Angle : IEquatable<Angle>, IEquatable<double>, IComparabl
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override int GetHashCode()
-    {
-        return Theta.GetHashCode();
-    }
+    public override int GetHashCode() => Theta.GetHashCode();
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public override string ToString()
-    {
-        return $"{Degrees} deg";
-    }
-    
-    [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(Angle a, double b)
-    {
-        return a.Equals(b);
-    }
+    public override string ToString() => $"{Degrees} deg";
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator !=(Angle a, double b)
-    {
-        return !a.Equals(b);
-    }
+    public static bool operator ==(Angle a, double b) => a.Equals(b);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool operator ==(Angle a, Angle b)
-    {
-        return a.Equals(b);
-    }
+    public static bool operator !=(Angle a, double b) => !a.Equals(b);
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool operator ==(Angle a, Angle b) => a.Equals(b);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool operator !=(Angle a, Angle b)

@@ -29,14 +29,14 @@ public readonly struct HDimRect
     /// <summary>
     /// Horizontal and vertical symmetric padding.
     /// </summary>
-    public static HDimRect Symmetric(HDim horizontal, HDim vertical)
-        => new(vertical, horizontal, vertical, horizontal);
+    public static HDimRect Symmetric(HDim horizontal, HDim vertical) =>
+        new(vertical, horizontal, vertical, horizontal);
 
     /// <summary>
     /// Creates padding with independent values.
     /// </summary>
-    public static HDimRect FromRect(HDim left, HDim top, HDim right, HDim bottom)
-        => new(bottom, left, top, right);
+    public static HDimRect FromRect(HDim left, HDim top, HDim right, HDim bottom) =>
+        new(bottom, left, top, right);
 
     public HDimRect(HDim bottom, HDim left, HDim top, HDim right)
     {

@@ -67,21 +67,21 @@ public readonly struct HDim : IEquatable<HDim>
 
     public static bool operator !=(HDim left, HDim right) => !(left == right);
     
-    public static HDim operator +(HDim a, HDim b)
-        => new(a.Scalar + b.Scalar, a.Offset + b.Offset);
+    public static HDim operator +(HDim a, HDim b) =>
+        new(a.Scalar + b.Scalar, a.Offset + b.Offset);
 
-    public static HDim operator +(HDim a)
-        => new(a.Scalar, a.Offset);
+    public static HDim operator +(HDim a) =>
+        new(a.Scalar, a.Offset);
 
-    public static HDim operator -(HDim a, HDim b)
-        => new(a.Scalar - b.Scalar, a.Offset - b.Offset);
+    public static HDim operator -(HDim a, HDim b) =>
+        new(a.Scalar - b.Scalar, a.Offset - b.Offset);
 
-    public static HDim operator -(HDim a)
-        => new(-a.Scalar, -a.Offset);
+    public static HDim operator -(HDim a) =>
+        new(-a.Scalar, -a.Offset);
 
-    public static HDim operator *(HDim a, float value)
-        => new(a.Scalar * value, a.Offset * value);
+    public static HDim operator *(HDim a, float value) =>
+        new(a.Scalar * value, a.Offset * value);
 
-    public static HDim operator /(HDim a, float value)
-        => new(a.Scalar / value, a.Offset / value);
+    public static HDim operator /(HDim a, float value) =>
+        new(a.Scalar / value, a.Offset / value);
 }
