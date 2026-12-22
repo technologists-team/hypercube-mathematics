@@ -10,7 +10,7 @@
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <PackageIcon>assets/logo.png</PackageIcon>
         
-        <Version>1.1.1</Version>
+        <Version>1.3.0</Version>
         <Authors>TornadoTech</Authors>
         <PackageLicenseFile>LICENSE</PackageLicenseFile>
         <RepositoryUrl>https://github.com/technologists-team/hypercube-mathematics</RepositoryUrl>
